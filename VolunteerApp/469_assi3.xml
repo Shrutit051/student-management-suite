@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<volunteers>
+    <volunteer>
+        <name>Shruti Thakur</name>
+        <dob>2005-08-15</dob>
+        <email>shruti@example.com</email>
+        <address>Wada, Maharashtra</address>
+        <bloodType>O+</bloodType>
+        <occupation>Student</occupation>
+    </volunteer>
+
+    <volunteer>
+        <name>Rahul Sharma</name>
+        <dob>1998-05-22</dob>
+        <email>rahul@example.com</email>
+        <address>Mumbai, Maharashtra</address>
+        <bloodType>A+</bloodType>
+        <occupation>Engineer</occupation>
+    </volunteer>
+
+    <volunteer>
+        <name>Anita Verma</name>
+        <dob>1995-11-10</dob>
+        <email>anita@example.com</email>
+        <address>Pune, Maharashtra</address>
+        <bloodType>B+</bloodType>
+        <occupation>Doctor</occupation>
+    </volunteer>
+</volunteers>

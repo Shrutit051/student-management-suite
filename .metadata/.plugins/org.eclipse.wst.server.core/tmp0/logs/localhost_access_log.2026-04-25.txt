@@ -1,0 +1,11 @@
+127.0.0.1 - - [25/Apr/2026:12:10:42 +0530] "GET / HTTP/1.1" 404 752
+0:0:0:0:0:0:0:1 - - [25/Apr/2026:12:10:43 +0530] "GET /SmartCampusWeb/ HTTP/1.1" 200 1239
+0:0:0:0:0:0:0:1 - - [25/Apr/2026:12:10:43 +0530] "GET /favicon.ico HTTP/1.1" 404 763
+0:0:0:0:0:0:0:1 - - [25/Apr/2026:12:11:37 +0530] "GET /SmartCampusWeb/login HTTP/1.1" 200 1586
+0:0:0:0:0:0:0:1 - - [25/Apr/2026:12:11:46 +0530] "POST /SmartCampusWeb/login HTTP/1.1" 302 -
+0:0:0:0:0:0:0:1 - - [25/Apr/2026:12:11:46 +0530] "GET /SmartCampusWeb/dashboard HTTP/1.1" 200 5426
+0:0:0:0:0:0:0:1 - - [25/Apr/2026:12:11:51 +0530] "GET /SmartCampusWeb/api/announcements HTTP/1.1" 200 653
+0:0:0:0:0:0:0:1 - - [25/Apr/2026:12:11:56 +0530] "GET /SmartCampusWeb/chat.jsp HTTP/1.1" 200 3728
+0:0:0:0:0:0:0:1 - - [25/Apr/2026:12:11:56 +0530] "GET /SmartCampusWeb/chat HTTP/1.1" 101 -
+0:0:0:0:0:0:0:1 - - [25/Apr/2026:12:12:21 +0530] "GET /SmartCampusWeb/chat.jsp HTTP/1.1" 200 3728
+0:0:0:0:0:0:0:1 - - [25/Apr/2026:12:12:21 +0530] "GET /SmartCampusWeb/chat HTTP/1.1" 101 -

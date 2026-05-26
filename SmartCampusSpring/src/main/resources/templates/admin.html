@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Portal - SmartCampus</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Segoe UI',sans-serif; background:#0f172a; color:#fff; }
+        .header { background:#1e293b; padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center; }
+        .header h1 { color:#f59e0b; font-size:1.4rem; }
+        .header a { color:#94a3b8; text-decoration:none; }
+        .container { max-width:1100px; margin:2rem auto; padding:0 1rem; }
+        .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:2rem; }
+        .stat { background:#1e293b; border-radius:10px; padding:1.5rem; text-align:center; }
+        .stat h3 { font-size:2.2rem; color:#f59e0b; }
+        .stat p { color:#64748b; margin-top:0.4rem; font-size:0.9rem; }
+        .card { background:#1e293b; border-radius:12px; padding:1.5rem; margin-bottom:1.5rem; }
+        .card h2 { color:#e2e8f0; margin-bottom:1rem; font-size:1.1rem; }
+        table { width:100%; border-collapse:collapse; }
+        th { padding:10px 12px; text-align:left; color:#64748b; font-size:0.8rem; text-transform:uppercase; border-bottom:1px solid #334155; }
+        td { padding:10px 12px; border-bottom:1px solid #0f172a; color:#e2e8f0; font-size:0.9rem; }
+        tr:last-child td { border-bottom:none; }
+        .badge { padding:3px 10px; border-radius:20px; font-size:0.75rem; background:#312e81; color:#a5b4fc; }
+        .form-row { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; }
+        input[type=text], textarea { width:100%; padding:9px 12px; background:#0f172a; border:1px solid #334155; color:#fff; border-radius:6px; font-size:0.9rem; }
+        textarea { resize:vertical; min-height:70px; }
+        .btn { padding:9px 20px; background:#f59e0b; color:#0f172a; border:none; border-radius:6px; cursor:pointer; font-weight:600; margin-top:0.5rem; }
+        label { display:block; color:#94a3b8; font-size:0.8rem; margin-bottom:0.3rem; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>⚙️ SmartCampus Admin Portal</h1>
+        <a href="http://localhost:8080/SmartCampusWeb">← Back to Student Site</a>
+    </div>
+
+    <div class="container">
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat">
+                <h3 th:text="${totalStudents}">0</h3>
+                <p>Registered Students</p>
+            </div>
+            <div class="stat">
+                <h3 th:text="${totalCourses}">0</h3>
+                <p>Active Courses</p>
+            </div>
+            <div class="stat">
+                <h3 th:text="${totalAnnouncements}">0</h3>
+                <p>Announcements</p>
+            </div>
+        </div>
+
+        <!-- Add Announcement Form -->
+        <div class="card">
+            <h2>📢 Post New Announcement</h2>
+            <form action="/admin/announcement" method="POST">
+                <div class="form-row">
+                    <div>
+                        <label>Title</label>
+                        <input type="text" name="title" placeholder="Announcement title" required>
+                    </div>
+                    <div>
+                        <label>Posted By</label>
+                        <input type="text" name="postedBy" placeholder="Admin / Professor name" required>
+                    </div>
+                </div>
+                <div style="margin-top:0.75rem;">
+                    <label>Content</label>
+                    <textarea name="content" placeholder="Announcement details..." required></textarea>
+                </div>
+                <button type="submit" class="btn">Post Announcement</button>
+            </form>
+        </div>
+
+        <!-- Students Table -->
+        <div class="card">
+            <h2>👥 All Registered Students</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Roll No.</th>
+                        <th>Department</th>
+                        <th>Semester</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="student : ${students}">
+                        <td th:text="${student.id}"></td>
+                        <td th:text="${student.name}"></td>
+                        <td style="color:#94a3b8;" th:text="${student.email}"></td>
+                        <td style="color:#f59e0b;" th:text="${student.rollNumber}"></td>
+                        <td><span class="badge" th:text="${student.department}"></span></td>
+                        <td th:text="${student.semester}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
